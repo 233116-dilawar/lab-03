@@ -1,0 +1,81 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Task 2: Shopping Cart</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #fefae0;
+            padding: 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 2rem;
+            padding: 2rem;
+            max-width: 700px;
+            margin: auto;
+            box-shadow: 0 12px 20px #bc6c2520;
+        }
+
+        h2 {
+            color: #bc6c25;
+            border-bottom: 4px solid #d4a373;
+        }
+
+        .cart-item {
+            background: #faedcd;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            margin: 0.5rem 0;
+        }
+
+        button {
+            background: #bc6c25;
+            color: white;
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-right: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>🛒 Task 2: Shopping Cart (Rest / Spread / Destructuring)</h2>
+        <div id="cartDisplay"></div>
+        <button onclick="demoCart()">🔄 Refresh Demo</button>
+    </div>
+    <script>
+    // Rest operator: collects arguments into an array
+    function addToCart(...items) {
+        return items;
+    }
+
+    function demoCart() {
+        // initial cart array
+        const initialCart = ['Laptop', 'Mouse'];
+        // add new items using rest
+        const newItems = addToCart('Keyboard', 'Monitor', 'USB cable');
+        // clone and combine using spread
+        const updatedCart = [...initialCart, ...newItems];
+        // destructure: first item and remaining
+        const [firstItem, ...remainingItems] = updatedCart;
+
+        const output = document.getElementById('cartDisplay');
+        output.innerHTML = `
+            <div class="cart-item"><strong>Initial cart:</strong> ${initialCart.join(', ')}</div>
+            <div class="cart-item"><strong>Added items (rest):</strong> ${newItems.join(', ')}</div>
+            <div class="cart-item"><strong>Updated cart (spread):</strong> ${updatedCart.join(', ')}</div>
+            <div class="cart-item"><strong>First item (destructure):</strong> ${firstItem}</div>
+            <div class="cart-item"><strong>Remaining items:</strong> ${remainingItems.join(', ')}</div>
+            <div><strong>Total items:</strong> ${updatedCart.length}</div>
+        `;
+    }
+    demoCart();
+    </script>
+</body>
+</html>

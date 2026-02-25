@@ -1,0 +1,171 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Task 4: Unique Course Set (duplicate warning)</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f1f5f9;
+            padding: 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 2rem;
+            padding: 2rem;
+            max-width: 600px;
+            margin: auto;
+            box-shadow: 0 12px 24px #33415530;
+        }
+
+        h2 {
+            color: #334155;
+            border-bottom: 3px solid #3b82f6;
+            display: inline-block;
+        }
+
+        .course-list {
+            background: #dbeafe;
+            border-radius: 1.5rem;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        input {
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            border: 1px solid #94a3b8;
+            width: 200px;
+        }
+
+        .flex-row {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+            margin: 1rem 0;
+        }
+
+        .message {
+            background: #f8fafc;
+            border-radius: 2rem;
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+            border-left: 4px solid #2563eb;
+            transition: 0.2s;
+        }
+
+        .success {
+            color: #166534;
+            background: #dcfce7;
+            border-left-color: #16a34a;
+        }
+
+        .warning {
+            color: #854d0e;
+            background: #fef9c3;
+            border-left-color: #eab308;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>🎓 Task 4: Unique Courses (Set) with duplicate feedback</h2>
+        <div class="flex-row">
+            <input type="text" id="courseInput" placeholder="Enter course name" value="JavaScript">
+            <button onclick="addCourse()">➕ Add Course</button>
+            <button onclick="refreshDisplay()">🔄 Refresh</button>
+        </div>
+        <div id="messageBox" class="message">⚡ Enter a course and click Add</div>
+        <div id="courseOutput" class="course-list">Courses will appear here.</div>
+    </div>
+    <script>
+        // Set to store unique courses
+        const registeredCourses = new Set(['JavaScript', 'Python', 'React']); // initial
+
+        let messageTimeout = null; // to manage auto-clear
+
+        function clearMessageTimeout() {
+            if (messageTimeout) {
+                clearTimeout(messageTimeout);
+                messageTimeout = null;
+            }
+        }
+
+        function setMessage(text, type = 'neutral') {
+            const msgBox = document.getElementById('messageBox');
+            msgBox.innerHTML = text;
+            // remove previous type classes
+            msgBox.classList.remove('success', 'warning');
+            if (type === 'success') msgBox.classList.add('success');
+            else if (type === 'warning') msgBox.classList.add('warning');
+        }
+
+        function resetMessageToDefault() {
+            setMessage('⚡ Enter a course and click Add', 'neutral');
+        }
+
+        function addCourse() {
+            const input = document.getElementById('courseInput');
+            const course = input.value.trim();
+
+            // Clear any pending auto-clear
+            clearMessageTimeout();
+
+            if (course === '') {
+                setMessage('⚠️ Please enter a course name.', 'warning');
+                return;
+            }
+
+            if (registeredCourses.has(course)) {
+                setMessage(`⚠️ Course "${course}" already exists!`, 'warning');
+            } else {
+                registeredCourses.add(course);
+                setMessage(`✅ Course "${course}" added.`, 'success');
+            }
+
+            input.value = ''; // clear input
+            displayCourses();  // update list
+
+            // Auto-revert to default after 3 seconds (increased from 2 for better readability)
+            messageTimeout = setTimeout(() => {
+                resetMessageToDefault();
+                messageTimeout = null;
+            }, 3000);
+        }
+
+        function refreshDisplay() {
+            // Clear any pending timeout
+            clearMessageTimeout();
+            // Reset message to default
+            resetMessageToDefault();
+            // Just refresh the course list
+            displayCourses();
+        }
+
+        function displayCourses() {
+            const output = document.getElementById('courseOutput');
+            let html = `<strong>Total unique courses (size):</strong> ${registeredCourses.size}<br>`;
+            html += '<strong>Courses:</strong> ';
+            const coursesArray = Array.from(registeredCourses); // using Array.from
+            html += coursesArray.join(', ');
+            output.innerHTML = html;
+        }
+
+        // Initial display
+        displayCourses();
+        resetMessageToDefault(); // ensure correct message
+    </script>
+</body>
+</html>

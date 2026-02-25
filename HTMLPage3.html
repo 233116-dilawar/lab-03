@@ -1,0 +1,93 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Task 3: Promise Data Loader</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #e0f2fe;
+            padding: 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 2rem;
+            padding: 2rem;
+            max-width: 600px;
+            margin: auto;
+            box-shadow: 0 12px 20px #0284c720;
+        }
+
+        h2 {
+            color: #0369a1;
+        }
+
+        .user {
+            background: #bae6fd;
+            border-radius: 1rem;
+            padding: 0.8rem;
+            margin: 0.5rem 0;
+        }
+
+        button {
+            background: #0284c7;
+            color: white;
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-right: 1rem;
+        }
+
+        .error {
+            color: #b91c1c;
+            background: #fee2e2;
+            padding: 1rem;
+            border-radius: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>⏳ Task 3: Asynchronous Data Loader (Promise)</h2>
+        <div id="loaderOutput">Click a button to load data...</div>
+        <button onclick="loadUsers(true)">✅ Resolve (success)</button>
+        <button onclick="loadUsers(false)">❌ Reject (fail)</button>
+    </div>
+    <script>
+    function fetchUsers(shouldResolve) {
+        return new Promise((resolve, reject) => {
+            setTimeout(() => {
+                if (shouldResolve) {
+                    resolve([
+                        { name: 'Dilawar Said', age: 22, city: 'Dir ' },
+                        { name: 'Azlan Malik', age: 25, city: 'Swat' },
+                        { name: 'Sardar Alam', age: 28, city: 'Dubai' }
+                    ]);
+                } else {
+                    reject('Failed to fetch users. Server error.');
+                }
+            }, 3000); // 3 seconds delay
+        });
+    }
+
+    function loadUsers(flag) {
+        const output = document.getElementById('loaderOutput');
+        output.innerHTML = '⏳ Loading... (3 sec delay)';
+        fetchUsers(flag)
+            .then(users => {
+                let html = '<h3>✅ Users loaded:</h3>';
+                users.forEach(u => {
+                    html += `<div class="user">${u.name}, ${u.age} yrs, ${u.city}</div>`;
+                });
+                output.innerHTML = html;
+            })
+            .catch(err => {
+                output.innerHTML = `<div class="error">❌ ${err}</div>`;
+            });
+    }
+    </script>
+</body>
+</html>

@@ -1,0 +1,336 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Task 6: Mini University Portal (Class + Map + Set + Promise)</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background: #e8ecf2;
+            padding: 2rem;
+            margin: 0;
+        }
+
+        .portal-card {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 3rem;
+            padding: 2rem 2.5rem;
+            box-shadow: 0 25px 40px -12px #1e293b70;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            color: #0f2b3d;
+            margin-top: 0;
+            border-left: 10px solid #2563eb;
+            padding-left: 1.5rem;
+        }
+
+        h2 {
+            font-size: 1.7rem;
+            margin: 1.5rem 0 1rem 0;
+            color: #1e3a5f;
+            border-bottom: 3px solid #9bbdf0;
+            padding-bottom: 0.3rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .section {
+            background: #f8fafd;
+            border-radius: 2rem;
+            padding: 1.8rem;
+            box-shadow: inset 0 1px 4px #cbd5e1, 0 8px 12px -8px #94a3b8;
+        }
+
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            align-items: center;
+            margin: 1.2rem 0;
+        }
+
+        input, button {
+            padding: 0.7rem 1.2rem;
+            border-radius: 3rem;
+            border: 1px solid #b9c9e0;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        input {
+            flex: 1 1 180px;
+            background: white;
+        }
+
+        button {
+            background: #1e3a5f;
+            color: white;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: 0.15s;
+            box-shadow: 0 4px 6px -2px #0b1d33;
+        }
+
+            button:hover {
+                background: #2b4b77;
+                transform: scale(1.02);
+            }
+
+        .display-box {
+            background: #e2edff;
+            border-radius: 2rem;
+            padding: 1.2rem 1.5rem;
+            margin-top: 1.5rem;
+            font-size: 1rem;
+            border: 1px solid #acc9f0;
+        }
+
+        .student-item, .course-item {
+            background: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 3rem;
+            margin: 0.5rem 0;
+            display: inline-block;
+            margin-right: 0.6rem;
+            box-shadow: 0 2px 4px #a0b9da;
+        }
+
+        .course-item {
+            background: #f0e7d6;
+        }
+
+        .save-area {
+            margin-top: 2.5rem;
+            background: #d3e2fd;
+            border-radius: 3rem;
+            padding: 1.5rem 2rem;
+            text-align: center;
+        }
+
+        .message {
+            background: #cbd5e1;
+            border-radius: 3rem;
+            padding: 0.8rem 1.8rem;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .success {
+            background: #bbf7d0;
+            color: #14532d;
+            border-left: 6px solid #22c55e;
+        }
+
+        .error {
+            background: #fecaca;
+            color: #7f1d1d;
+            border-left: 6px solid #dc2626;
+        }
+    </style>
+</head>
+<body>
+    <div class="portal-card">
+        <h1>🏛️ Task 6: Mini University Portal</h1>
+        <p><strong>Class</strong> (Student) · <strong>Map</strong> (students) · <strong>Set</strong> (courses) · <strong>Promise</strong> (simulated save)</p>
+
+        <div class="grid-2">
+            <!-- LEFT: Student section -->
+            <div class="section">
+                <h2>👩‍🎓 Students (Map)</h2>
+                <div class="form-row">
+                    <input type="number" id="studentId" placeholder="Student ID" value="201">
+                    <input type="text" id="studentName" placeholder="Full name" value="Amira">
+                    <input type="text" id="studentSemester" placeholder="Semester" value="3rd">
+                    <button onclick="addStudent()">➕ Add Student</button>
+                </div>
+                <div id="studentDisplay" class="display-box">
+                    <!-- dynamic student list -->
+                    Loading students...
+                </div>
+                <p><strong>Map size:</strong> <span id="mapSize">0</span></p>
+            </div>
+
+            <!-- RIGHT: Course section -->
+            <div class="section">
+                <h2>📚 Courses (Set)</h2>
+                <div class="form-row">
+                    <input type="text" id="courseName" placeholder="Course name" value="Calculus">
+                    <button onclick="addCourse()">➕ Add Course</button>
+                </div>
+                <div id="courseDisplay" class="display-box">
+                    <!-- dynamic course list -->
+                    Loading courses...
+                </div>
+                <p><strong>Set size:</strong> <span id="setSize">0</span></p>
+            </div>
+        </div>
+
+        <!-- SAVE AREA with Promise -->
+        <div class="save-area">
+            <button onclick="simulateSave()" style="background:#0f4c5c; font-size:1.2rem; padding:0.8rem 2.5rem;">💾 Simulate Save (Promise)</button>
+            <button onclick="refreshDisplay()" style="background:#475569; margin-left:1rem;">🔄 Refresh Display</button>
+            <div id="saveMessage" class="message" style="margin-top:1.5rem;">Ready to save data...</div>
+        </div>
+    </div>
+
+    <script>
+        // ---------- Class ----------
+        class Student {
+            constructor(id, name, semester) {
+                this.id = id;
+                this.name = name;
+                this.semester = semester;
+            }
+        }
+
+        // ---------- Map for students ----------
+        const studentMap = new Map();
+        // Prepopulate with a couple of students
+        studentMap.set(101, new Student(101, 'Ali Raza', '5th'));
+        studentMap.set(102, new Student(102, 'Sara Khan', '3rd'));
+
+        // ---------- Set for courses (unique) ----------
+        const courseSet = new Set(['JavaScript', 'Python', 'Data Structures']);
+
+        // ---------- Helper: refresh both displays ----------
+        function refreshDisplay() {
+            displayStudents();
+            displayCourses();
+            // Clear any save message
+            document.getElementById('saveMessage').innerHTML = 'Ready to save data...';
+            document.getElementById('saveMessage').className = 'message';
+        }
+
+        // ---------- Display students from Map ----------
+        function displayStudents() {
+            const container = document.getElementById('studentDisplay');
+            const mapSizeSpan = document.getElementById('mapSize');
+            let html = '';
+            if (studentMap.size === 0) {
+                html = '<em>No students yet.</em>';
+            } else {
+                // Loop through map using for...of
+                for (let [id, stu] of studentMap.entries()) {
+                    html += `<div class="student-item"><strong>${id}</strong> : ${stu.name} (sem ${stu.semester})</div>`;
+                }
+            }
+            container.innerHTML = html;
+            mapSizeSpan.textContent = studentMap.size;
+        }
+
+        // ---------- Display courses from Set ----------
+        function displayCourses() {
+            const container = document.getElementById('courseDisplay');
+            const setSizeSpan = document.getElementById('setSize');
+            let html = '';
+            if (courseSet.size === 0) {
+                html = '<em>No courses yet.</em>';
+            } else {
+                // for...of loop for Set
+                for (let c of courseSet) {
+                    html += `<div class="course-item">📘 ${c}</div>`;
+                }
+            }
+            container.innerHTML = html;
+            setSizeSpan.textContent = courseSet.size;
+        }
+
+        // ---------- Add new student ----------
+        function addStudent() {
+            const idInput = document.getElementById('studentId');
+            const nameInput = document.getElementById('studentName');
+            const semInput = document.getElementById('studentSemester');
+            const id = Number(idInput.value.trim());
+            const name = nameInput.value.trim();
+            const semester = semInput.value.trim();
+
+            if (!id || !name || !semester) {
+                alert('Please fill all student fields.');
+                return;
+            }
+            if (studentMap.has(id)) {
+                alert(`Student with ID ${id} already exists!`);
+                return;
+            }
+
+            const newStudent = new Student(id, name, semester);
+            studentMap.set(id, newStudent);
+            // Clear inputs (optional, keep values for next but reset ID to avoid duplicate)
+            idInput.value = id + 1;  // suggest next ID
+            nameInput.value = '';
+            semInput.value = '';
+            refreshDisplay();
+        }
+
+        // ---------- Add new course (Set ensures uniqueness) ----------
+        function addCourse() {
+            const courseInput = document.getElementById('courseName');
+            const course = courseInput.value.trim();
+            if (!course) {
+                alert('Enter a course name.');
+                return;
+            }
+            const wasAdded = courseSet.has(course);
+            courseSet.add(course);  // if duplicate, Set ignores
+            if (!wasAdded) {
+                // new unique course
+                courseInput.value = '';  // clear only if added
+            } else {
+                alert(`⚠️ Course "${course}" already exists (duplicate ignored).`);
+            }
+            refreshDisplay();
+        }
+
+        // ---------- Promise simulation ----------
+        function simulateSave() {
+            const msgDiv = document.getElementById('saveMessage');
+            msgDiv.innerHTML = '⏳ Saving university data... (2 sec)';
+            msgDiv.className = 'message';
+
+            // Create promise that resolves after 2 seconds
+            const savePromise = new Promise((resolve, reject) => {
+                // Simulate success always (but you could randomly reject if you want)
+                setTimeout(() => {
+                    // 90% success, 10% failure for demo (can be adjusted)
+                    const success = Math.random() < 0.9; // 90% success
+                    if (success) {
+                        resolve({
+                            students: studentMap.size,
+                            courses: courseSet.size,
+                            time: new Date().toLocaleTimeString()
+                        });
+                    } else {
+                        reject('Network error: could not reach server.');
+                    }
+                }, 2000);
+            });
+
+            savePromise
+                .then(result => {
+                    msgDiv.innerHTML = `✅ Save successful! Students: ${result.students}, Courses: ${result.courses} at ${result.time}`;
+                    msgDiv.className = 'message success';
+                })
+                .catch(error => {
+                    msgDiv.innerHTML = `❌ Save failed: ${error}`;
+                    msgDiv.className = 'message error';
+                });
+        }
+
+        // Initial display on page load
+        refreshDisplay();
+    </script>
+</body>
+</html>

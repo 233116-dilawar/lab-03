@@ -1,0 +1,91 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Task 1: Student Class</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f0f4fa;
+            padding: 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 2rem;
+            padding: 2rem;
+            max-width: 800px;
+            margin: auto;
+            box-shadow: 0 12px 24px -8px #2563eb30;
+        }
+
+        h2 {
+            color: #0f172a;
+            border-left: 6px solid #2563eb;
+            padding-left: 1rem;
+        }
+
+        .student {
+            background: #e6edf8;
+            border-radius: 1.5rem;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        button {
+            background: #1e293b;
+            color: white;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>📘 Task 1: Student Management System (ES6 Class)</h2>
+        <div id="output"></div>
+        <button onclick="displayStudents()">🔄 Refresh List</button>
+    </div>
+    <script>
+    'use strict';
+    // Using ES6 class
+    class Student {
+        constructor(id, name, semester, courses) {
+            this.id = id;
+            this.name = name;
+            this.semester = semester;
+            this.courses = courses; // array
+        }
+    }
+
+    // Create 3 student objects (using const for object references)
+    const students = [
+        new Student(1, 'Dilawar Said', '5th', ['JavaScript', 'React', 'Node']),
+        new Student(2, 'Anas malik', '3rd', ['HTML', 'CSS', 'Python']),
+        new Student(3, 'Azlan Malik', '7th', ['TypeScript', 'Angular', 'MongoDB'])
+    ];
+
+    function displayStudents() {
+        const container = document.getElementById('output');
+        let html = '';
+        // Use forEach to loop, template literals for display
+        students.forEach(s => {
+            html += `
+                <div class="student">
+                    <strong>ID:</strong> ${s.id}<br>
+                    <strong>Name:</strong> ${s.name}<br>
+                    <strong>Semester:</strong> ${s.semester}<br>
+                    <strong>Courses:</strong> ${s.courses.join(', ')}
+                </div>
+            `;
+        });
+        container.innerHTML = html || '<p>No students to show</p>';
+    }
+    // Initial display
+    displayStudents();
+    </script>
+</body>
+</html>

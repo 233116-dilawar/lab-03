@@ -1,0 +1,82 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Task 7: Student JSON</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f4f1de;
+            padding: 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 2rem;
+            padding: 2rem;
+            max-width: 700px;
+            margin: auto;
+            box-shadow: 0 12px 20px #3c2a1f30;
+        }
+
+        h2 {
+            color: #5e4b3c;
+            border-bottom: 3px solid #bc9b7a;
+        }
+
+        .student {
+            background: #f2e4d4;
+            border-radius: 1.5rem;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        button {
+            background: #7c5e4a;
+            color: white;
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>📋 Task 7: Student Data Using JSON</h2>
+        <button onclick="processAndDisplay()">🔄 Process JSON</button>
+        <div id="jsonOutput"></div>
+    </div>
+    <script>
+    function processAndDisplay() {
+        // 1. Create 3 student objects
+        const student1 = { name: 'Zain', age: 21, semester: '4th', courses: ['Data Structures', 'Algorithms'] };
+        const student2 = { name: 'Iman', age: 20, semester: '2nd', courses: ['Calculus', 'Physics'] };
+        const student3 = { name: 'Omar', age: 23, semester: '8th', courses: ['AI', 'Blockchain'] };
+        const studentsArray = [student1, student2, student3];
+
+        // 2. Convert to JSON string
+        const jsonString = JSON.stringify(studentsArray);
+        // 3. Parse back to objects
+        const parsedStudents = JSON.parse(jsonString);
+
+        let html = '<h3>✅ Students (after JSON roundtrip):</h3>';
+        // 4. Use destructuring and loop (forEach)
+        parsedStudents.forEach(({ name, age, semester, courses }) => {
+            html += `
+                <div class="student">
+                    <strong>Name:</strong> ${name}<br>
+                    <strong>Age:</strong> ${age}<br>
+                    <strong>Semester:</strong> ${semester}<br>
+                    <strong>Courses:</strong> ${courses.join(', ')}
+                </div>
+            `;
+        });
+        document.getElementById('jsonOutput').innerHTML = html;
+    }
+    // Initial display
+    processAndDisplay();
+    </script>
+</body>
+</html>

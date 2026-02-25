@@ -1,0 +1,119 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Task 5: Product Map</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f5f5dc;
+            padding: 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 2rem;
+            padding: 2rem;
+            max-width: 700px;
+            margin: auto;
+            box-shadow: 0 12px 20px #a57c5c30;
+        }
+
+        h2 {
+            color: #7b4b3a;
+            border-left: 6px solid #c28e6b;
+            padding-left: 1rem;
+        }
+
+        .product {
+            background: #fdebd0;
+            border-radius: 1rem;
+            padding: 0.7rem;
+            margin: 0.5rem 0;
+        }
+
+        button {
+            background: #7b4b3a;
+            color: white;
+            border: none;
+            padding: 0.4rem 1.2rem;
+            border-radius: 2rem;
+            cursor: pointer;
+            margin: 0.2rem;
+        }
+
+        input {
+            padding: 0.4rem 1rem;
+            border-radius: 2rem;
+            border: 1px solid #b0a090;
+        }
+
+        .flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>📦 Task 5: Product Catalog (Map)</h2>
+        <div class="flex">
+            <input type="text" id="searchId" placeholder="Enter product ID (e.g., P001)">
+            <button onclick="searchProduct()">🔍 Search</button>
+            <button onclick="deleteProduct()">🗑️ Delete by ID</button>
+            <button onclick="displayAll()">📋 Show All</button>
+        </div>
+        <div id="productOutput" class="product" style="margin-top: 1rem;">Products will appear here.</div>
+    </div>
+    <script>
+    // Map: key = product ID (string), value = product object
+    const productMap = new Map();
+
+    // Add 5 products
+    productMap.set('P001', { name: 'Laptop', price: 1200, category: 'Electronics' });
+    productMap.set('P002', { name: 'Mouse', price: 25, category: 'Accessories' });
+    productMap.set('P003', { name: 'Keyboard', price: 45, category: 'Accessories' });
+    productMap.set('P004', { name: 'Monitor', price: 300, category: 'Electronics' });
+    productMap.set('P005', { name: 'Notebook', price: 5, category: 'Stationery' });
+
+    function displayAll() {
+        const output = document.getElementById('productOutput');
+        if (productMap.size === 0) {
+            output.innerHTML = 'No products in catalog.';
+            return;
+        }
+        let html = `<strong>Total products (size):</strong> ${productMap.size}<br><br>`;
+        // Iterate over map entries
+        for (let [id, prod] of productMap.entries()) {
+            html += `<div class="product"><strong>ID ${id}</strong> → ${prod.name} | $${prod.price} | ${prod.category}</div>`;
+        }
+        output.innerHTML = html;
+    }
+
+    function searchProduct() {
+        const id = document.getElementById('searchId').value.trim();
+        const output = document.getElementById('productOutput');
+        if (productMap.has(id)) {
+            const prod = productMap.get(id);
+            output.innerHTML = `<div class="product"><strong>Found:</strong> ID ${id} → ${prod.name}, $${prod.price}, ${prod.category}</div>`;
+        } else {
+            output.innerHTML = `<div class="product">❌ Product ID "${id}" not found.</div>`;
+        }
+    }
+
+    function deleteProduct() {
+        const id = document.getElementById('searchId').value.trim();
+        if (productMap.delete(id)) {
+            displayAll();
+        } else {
+            document.getElementById('productOutput').innerHTML = `<div class="product">❌ Cannot delete: ID "${id}" does not exist.</div>`;
+        }
+    }
+
+    // Initial display
+    displayAll();
+    </script>
+</body>
+</html>
